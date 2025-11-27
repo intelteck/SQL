@@ -1,4 +1,4 @@
---list of orders for the period 
+--list of orders for the period and count delivery_days !  
 SELECT 
     p.ID AS order_id,
     p.post_title AS order_number,
