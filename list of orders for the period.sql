@@ -1,8 +1,8 @@
 --list of orders for the period and count delivery_days !  
 SELECT 
     p.ID AS order_id,
-    p.post_title AS order_number,
-
+	DATE_FORMAT(p.post_date, '%d-%m-%Y') AS order_date,
+	
     -- Customer
     MAX(CASE WHEN pm.meta_key = '_billing_first_name' THEN pm.meta_value END) AS first_name,
     MAX(CASE WHEN pm.meta_key = '_billing_last_name' THEN pm.meta_value END) AS last_name,
@@ -14,8 +14,8 @@ SELECT
     -- Total quantity
     (
         SELECT SUM(meta_qty.meta_value)
-        FROM wppy_woocommerce_order_itemmeta meta_qty
-        INNER JOIN wppy_woocommerce_order_items items
+        FROM wpum_woocommerce_order_itemmeta meta_qty
+        INNER JOIN wpum_woocommerce_order_items items
             ON items.order_item_id = meta_qty.order_item_id
         WHERE items.order_id = p.ID
           AND meta_qty.meta_key = '_qty'
@@ -39,8 +39,8 @@ SELECT
     -- Order status
     p.post_status AS order_status
 
-FROM wppy_posts p
-LEFT JOIN wppy_postmeta pm ON pm.post_id = p.ID
+FROM wpum_posts p
+LEFT JOIN wpum_postmeta pm ON pm.post_id = p.ID
 
 WHERE p.post_type = 'shop_order'
   AND p.post_status IN ('wc-on-hold','wc-processing','wc-completed','wc-delivered')
